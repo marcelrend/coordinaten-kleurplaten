@@ -15,7 +15,7 @@ Alles zit in één los HTML-bestand (`index.html`) — geen installatie, server 
 
 ## Gebruik
 
-Open [index.html](index.html) in Chrome, Firefox of Edge.
+Open de live versie op **[marcelrend.github.io/coordinaten-kleurplaten](https://marcelrend.github.io/coordinaten-kleurplaten/)**, of open [index.html](index.html) lokaal in Chrome, Firefox of Edge.
 
 ## Voorbeelden in `prints/`
 
