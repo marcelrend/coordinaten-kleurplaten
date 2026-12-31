@@ -6,7 +6,7 @@ Alles zit in één los HTML-bestand (`index.html`) — geen installatie, server 
 
 ## Mogelijkheden
 
-- **Kant-en-klare voorbeelden:** Paaskuiken, Vlinder, Hartje en Raket
+- **Kant-en-klare voorbeelden (20):** Paaskuiken, Vlinder, Hartje, Raket, Poes, Hond, Vis, Schildpad, Lieveheersbeestje, Bij, Kikker, Pinguïn, Dinosaurus, Bloem, Kerstboom, Huisje, Auto, Zeilboot, Regenboog en IJsje
 - **Zelf tekenen op het raster:** klik en sleep om vakjes te kleuren, rechtermuisknop om te gummen, inclusief **Spiegelen**, **Ongedaan maken** en eigen kleurnamen
 - **Afbeelding omzetten:** upload een simpel plaatje of icoon om het automatisch naar een raster om te zetten
 - **Instelbaar werkblad:** kies rastergrootte (10×10, 15×15 of 20×20), volgorde van coördinaten, titel, instructies en zwart-witvriendelijke weergave (zonder kleurvakjes in de tabel)

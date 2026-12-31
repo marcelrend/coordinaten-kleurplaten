@@ -224,7 +224,16 @@
   .preset-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .preset-grid .btn {
+    padding: 6px 8px;
+    font-size: 12px;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hint {
@@ -481,12 +490,28 @@
   <aside class="sidebar no-print">
     <!-- Voorbeelden -->
     <div class="card">
-      <h2>Kant-en-klare voorbeelden</h2>
+      <h2>Kant-en-klare voorbeelden (20)</h2>
       <div class="preset-grid">
         <button class="btn" data-preset="chick">🐣 Paaskuiken</button>
         <button class="btn" data-preset="butterfly">🦋 Vlinder</button>
         <button class="btn" data-preset="heart">❤️ Hartje</button>
         <button class="btn" data-preset="rocket">🚀 Raket</button>
+        <button class="btn" data-preset="cat">🐱 Poes</button>
+        <button class="btn" data-preset="dog">🐶 Hond</button>
+        <button class="btn" data-preset="fish">🐟 Vis</button>
+        <button class="btn" data-preset="turtle">🐢 Schildpad</button>
+        <button class="btn" data-preset="ladybug">🐞 Lieveheersbeestje</button>
+        <button class="btn" data-preset="bee">🐝 Bij</button>
+        <button class="btn" data-preset="frog">🐸 Kikker</button>
+        <button class="btn" data-preset="penguin">🐧 Pinguïn</button>
+        <button class="btn" data-preset="dino">🦕 Dinosaurus</button>
+        <button class="btn" data-preset="flower">🌸 Bloem</button>
+        <button class="btn" data-preset="tree">🎄 Kerstboom</button>
+        <button class="btn" data-preset="house">🏠 Huisje</button>
+        <button class="btn" data-preset="car">🚗 Auto</button>
+        <button class="btn" data-preset="sailboat">⛵ Zeilboot</button>
+        <button class="btn" data-preset="rainbow">🌈 Regenboog</button>
+        <button class="btn" data-preset="icecream">🍦 IJsje</button>
       </div>
       <p class="hint">Klik op een voorbeeld om te laden, of teken zelf je eigen plaatje direct op het raster!</p>
     </div>
@@ -799,6 +824,185 @@
           'J4-K4',
           'J2-K2'
         ]
+      }
+    },
+
+    cat: {
+      title: 'Poes Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        orange: ['C19-D19', 'Q19-R19', 'B18', 'D18-E18', 'P18-Q18', 'S18', 'B17', 'D17-F17', 'O17-Q17', 'S17', 'B16-C16', 'E16-P16', 'R16-S16', 'B15-S15', 'B14-S14', 'B13-E13', 'P13-S13', 'B12-E12', 'P12-S12', 'B11-S11', 'E10-I10', 'L10-P10', 'C9-H9', 'M9-R9', 'E8-F8', 'J8-K8', 'O8-P8', 'C7-F7', 'O7-R7', 'D6-Q6', 'E5-P5', 'F4-O4', 'H3-M3'],
+        pink: ['C18', 'R18', 'C17', 'R17', 'D16', 'Q16', 'J10-K10', 'J9-K9'],
+        black: ['G13-H13', 'M13-N13', 'G12-H12', 'M12-N12', 'A10-C10', 'R10-T10', 'A8-C8', 'H8', 'M8', 'R8-T8', 'I7-L7']
+      }
+    },
+    dog: {
+      title: 'Hond Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        brown: ['F18-O18', 'D17-Q17', 'C16-E16', 'G16-N16', 'P16-R16', 'B15-D15', 'G15-N15', 'Q15-S15', 'B14-D14', 'G14', 'O14', 'Q14-S14', 'B13-D13', 'G13', 'O13', 'Q13-S13', 'B12-D12', 'G12-N12', 'Q12-S12', 'B11-D11', 'G11', 'N11', 'Q11-S11', 'B10-D10', 'G10', 'N10', 'Q10-S10', 'B9-D9', 'G9', 'N9', 'Q9-S9', 'C8-D8', 'G8', 'N8', 'Q8-R8', 'G7', 'N7', 'G6-H6', 'M6-N6', 'H5', 'M5', 'I4-L4'],
+        black: ['I14-J14', 'L14-M14', 'I13-J13', 'L13-M13', 'J10-K10', 'J9-K9', 'J8-K8', 'I7', 'L7'],
+        pink: ['J6-K6', 'J5-K5']
+      }
+    },
+    fish: {
+      title: 'Vis Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        blue: ['E19-F19', 'E18-F18', 'C16', 'F15', 'B2-S2', 'A1-B1', 'E1-H1', 'K1-N1', 'Q1-T1'],
+        orange: ['O17-P17', 'N16-P16', 'M15-P15', 'I14-P14', 'R14-S14', 'G13-S13', 'E12-S12', 'D11-G11', 'I11-J11', 'O11-R11', 'C10-D10', 'I10-J10', 'O10-Q10', 'C9-D9', 'I9-J9', 'O9-Q9', 'C8-J8', 'O8-R8', 'D7-R7', 'F6-S6', 'H5-P5', 'R5-S5', 'L4-O4', 'M3-N3'],
+        yellow: ['L11-M11', 'L10-M10', 'L9-M9', 'L8-M8'],
+        black: ['F10-G10', 'F9-G9']
+      }
+    },
+    turtle: {
+      title: 'Schildpad Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        brown: ['G16-N16', 'E15-G15', 'N15-P15', 'D14-E14', 'H14-M14', 'P14-Q14', 'C13-D13', 'F13-G13', 'N13-O13', 'Q13-R13', 'C12-E12', 'G12-H12', 'M12-N12', 'P12-Q12', 'B11-D11', 'G11-J11', 'L11-N11', 'Q11', 'B10-D10', 'G10-N10', 'Q10', 'B9-Q9'],
+        yellow: ['H15-M15', 'F14-G14', 'N14-O14', 'E13', 'H13-M13', 'P13', 'F12', 'I12-L12', 'O12', 'E11-F11', 'K11', 'O11-P11', 'E10-F10', 'O10-P10'],
+        green: ['R12-S12', 'R11', 'T11', 'R10-T10', 'R9-S9', 'B8-R8', 'C7-E7', 'I7-K7', 'O7-Q7', 'C6-E6', 'I6-K6', 'O6-Q6', 'B5-E5', 'I5-K5', 'O5-Q5'],
+        black: ['S11']
+      }
+    },
+    ladybug: {
+      title: 'Lieveheersbeestje Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        black: ['G19', 'N19', 'H18', 'M18', 'I17-L17', 'H16-M16', 'G15-H15', 'J15-K15', 'M15-N15', 'F14', 'J14-K14', 'O14', 'D13-F13', 'J13-K13', 'O13-Q13', 'J12-K12', 'F11-G11', 'J11-K11', 'N11-O11', 'B10', 'F10-G10', 'J10-K10', 'N10-O10', 'S10', 'C9', 'J9-K9', 'R9', 'J8-K8', 'F7-G7', 'J7-K7', 'N7-O7', 'B6', 'F6-G6', 'J6-K6', 'N6-O6', 'S6', 'C5', 'J5-K5', 'R5', 'J4-K4', 'J3-K3', 'I2-L2'],
+        red: ['H14-I14', 'L14-M14', 'G13-I13', 'L13-N13', 'E12-I12', 'L12-P12', 'D11-E11', 'H11-I11', 'L11-M11', 'P11-Q11', 'D10-E10', 'H10-I10', 'L10-M10', 'P10-Q10', 'D9-I9', 'L9-Q9', 'D8-I8', 'L8-Q8', 'D7-E7', 'H7-I7', 'L7-M7', 'P7-Q7', 'D6-E6', 'H6-I6', 'L6-M6', 'P6-Q6', 'E5-I5', 'L5-P5', 'F4-I4', 'L4-O4', 'G3-I3', 'L3-N3']
+      }
+    },
+    bee: {
+      title: 'Bij Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        blue: ['J18-M18', 'I17-J17', 'M17-N17', 'I16-J16', 'M16-O16', 'J15-K15', 'N15-O15', 'J14-O14', 'L13-M13'],
+        black: ['D15', 'E14', 'F13-I13', 'I12-K12', 'N12-O12', 'I11-K11', 'N11-P11', 'F10-G10', 'I10-K10', 'N10-P10', 'F9-G9', 'I9-K9', 'N9-P9', 'R9', 'I8-K8', 'N8-P8', 'R8-S8', 'I7-K7', 'N7-P7', 'I6-K6', 'N6-O6', 'K5-L5'],
+        yellow: ['E12-H12', 'L12-M12', 'D11-H11', 'L11-M11', 'C10-D10', 'L10-M10', 'Q10', 'C9-D9', 'L9-M9', 'Q9', 'C8-H8', 'L8-M8', 'Q8', 'D7-H7', 'L7-M7', 'E6-H6', 'L6-M6', 'G5-J5', 'M5-N5']
+      }
+    },
+    frog: {
+      title: 'Kikker Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        green: ['E18-H18', 'M18-P18', 'D17-E17', 'H17-I17', 'L17-M17', 'P17-Q17', 'D16', 'I16', 'L16', 'Q16', 'D15', 'I15-L15', 'Q15', 'D14-E14', 'H14-M14', 'P14-Q14', 'C13-R13', 'B12-S12', 'B11-H11', 'J11-K11', 'M11-S11', 'B10-S10', 'B9-D9', 'G9-O9', 'R9-S9', 'B8-D8', 'G8-O8', 'R8-S8', 'B7-D7', 'Q7-S7', 'C6-E6', 'I6-L6', 'P6-R6', 'C5-F5', 'O5-R5', 'D4-Q4', 'F3-O3'],
+        black: ['F16-G16', 'N16-O16', 'F15-G15', 'N15-O15', 'F7-O7', 'G6', 'N6', 'H5-M5'],
+        pink: ['E9-F9', 'P9-Q9', 'E8-F8', 'P8-Q8']
+      }
+    },
+    penguin: {
+      title: 'Pinguïn Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        black: ['H19-M19', 'G18-N18', 'F17-O17', 'F16-G16', 'J16-K16', 'N16-O16', 'F15-G15', 'I15', 'L15', 'N15-O15', 'F14-G14', 'N14-O14', 'F13-H13', 'M13-O13', 'G12-I12', 'L12-N12', 'F11-H11', 'M11-O11', 'E10-H10', 'M10-P10', 'D9-G9', 'N9-Q9', 'C8-G8', 'N8-R8', 'C7-D7', 'F7-G7', 'N7-O7', 'Q7-R7', 'C6-D6', 'F6-G6', 'N6-O6', 'Q6-R6', 'F5-H5', 'M5-O5', 'F4-O4', 'I3-L3'],
+        orange: ['I14-L14', 'J13-K13', 'E3-G3', 'N3-P3', 'D2-G2', 'N2-Q2']
+      }
+    },
+    dino: {
+      title: 'Dinosaurus Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        green: ['E19-H19', 'D18-I18', 'C17-D17', 'H17-I17', 'C16-I16', 'D15-I15', 'F14-H14', 'F13-I13', 'F12-H12', 'F11-I11', 'K11-N11', 'F10-P10', 'F9-Q9', 'F8-G8', 'J8-R8', 'F7-G7', 'K7-R7', 'G6', 'K6-S6', 'G5-N5', 'Q5-S5', 'G4-I4', 'L4-N4', 'R4-S4', 'G3-I3', 'L3-N3', 'G2-I2', 'L2-N2'],
+        black: ['F17'],
+        orange: ['J16', 'I14', 'J13', 'I12', 'J11'],
+        yellow: ['H8-I8', 'H7-J7', 'H6-J6']
+      }
+    },
+    flower: {
+      title: 'Bloem Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        pink: ['I19-L19', 'H18-M18', 'H17-M17', 'D16-G16', 'I16-L16', 'N16-Q16', 'C15-H15', 'M15-R15', 'C14-G14', 'N14-R14', 'D13-G13', 'N13-Q13', 'C12-H12', 'M12-R12', 'C11-H11', 'J11-K11', 'M11-R11', 'D10-G10', 'I10-L10', 'N10-Q10', 'H9-J9', 'L9-M9'],
+        yellow: ['I15-L15', 'H14-M14', 'H13-M13', 'I12-L12'],
+        green: ['K9', 'J8-K8', 'E7-G7', 'J7-K7', 'N7-P7', 'D6-H6', 'J6-K6', 'M6-Q6', 'E5-P5', 'G4-H4', 'J4-K4', 'M4-N4', 'J3-K3', 'J2-K2', 'J1-K1']
+      }
+    },
+    tree: {
+      title: 'Kerstboom Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        yellow: ['J20-K20', 'I19-L19', 'J18-K18', 'L11', 'I5'],
+        green: ['J17-K17', 'I16-L16', 'H15-I15', 'K15-M15', 'G14-N14', 'H13-I13', 'L13-M13', 'G12-N12', 'F11-K11', 'M11-O11', 'E10-F10', 'H10-P10', 'F9-O9', 'E8-I8', 'K8-P8', 'D7-E7', 'H7-M7', 'P7-Q7', 'C6-R6', 'D5-H5', 'J5-M5', 'O5-Q5'],
+        red: ['J15', 'J8', 'N5'],
+        blue: ['J13-K13', 'F7-G7', 'N7-O7'],
+        pink: ['G10'],
+        brown: ['I4-L4', 'I3-L3', 'I2-L2']
+      }
+    },
+    house: {
+      title: 'Huisje Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        grey: ['N19-O19', 'N18-O18'],
+        red: ['J17-K17', 'I16-L16', 'H15-M15', 'G14-N14', 'F13-P13', 'E12-Q12', 'D11-R11', 'C10-S10'],
+        brown: ['N17-O17', 'N16-O16', 'N15-O15', 'O14', 'K6-L6', 'K5-L5', 'K4-L4', 'K3-L3'],
+        yellow: ['D9-R9', 'D8', 'H8-N8', 'R8', 'D7', 'H7-N7', 'R7', 'D6-J6', 'M6-R6', 'D5-J5', 'M5-R5', 'D4-J4', 'M4-R4', 'D3-J3', 'M3-R3'],
+        blue: ['E8-G8', 'O8-Q8', 'E7-G7', 'O7-Q7'],
+        green: ['B2-S2', 'B1-S1']
+      }
+    },
+    car: {
+      title: 'Auto Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        red: ['G15-N15', 'F14', 'K14', 'P14', 'E13', 'K13', 'Q13', 'D12', 'L12', 'R12', 'C11-R11', 'D10-S10', 'D9-S9', 'B8-S8', 'B7-D7', 'I7-L7', 'Q7-S7', 'B6-C6', 'J6-K6', 'R6-S6'],
+        blue: ['G14-J14', 'L14-O14', 'F13-J13', 'L13-P13', 'E12-K12', 'M12-Q12'],
+        yellow: ['B10-C10', 'B9-C9'],
+        black: ['E7-H7', 'M7-P7', 'D6', 'I6', 'L6', 'Q6', 'D5', 'I5', 'L5', 'Q5', 'E4-H4', 'M4-P4'],
+        grey: ['E6-H6', 'M6-P6', 'E5-H5', 'M5-P5']
+      }
+    },
+    sailboat: {
+      title: 'Zeilboot Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        black: ['J19', 'J18', 'J17', 'J16', 'J15', 'J14', 'J13', 'J12', 'J11', 'J10', 'J9'],
+        red: ['K19-M19', 'K18-L18', 'K16', 'K15-L15', 'K14-M14', 'K13-N13', 'K12-O12', 'K11-P11', 'K10-Q10'],
+        yellow: ['I16', 'H15-I15', 'G14-I14', 'F13-I13', 'E12-I12', 'D11-I11', 'C10-I10'],
+        brown: ['C8-R8', 'D7-Q7', 'E6-P6'],
+        blue: ['A5-B5', 'E5-H5', 'K5-N5', 'Q5-T5', 'B4-E4', 'H4-K4', 'N4-Q4', 'T4', 'A3-T3', 'A2-T2']
+      }
+    },
+    rainbow: {
+      title: 'Regenboog Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        red: ['H17-M17', 'F16-O16', 'E15-G15', 'N15-P15', 'D14-E14', 'Q14-R14', 'C13-D13', 'Q13-R13', 'C12', 'R12', 'B11', 'S11', 'B10', 'S10', 'B9', 'S9', 'B8', 'S8'],
+        orange: ['H15-M15', 'F14-P14', 'E13-F13', 'O13-P13', 'D12', 'Q12', 'C11', 'R11', 'C10', 'R10', 'C9', 'R9', 'C8', 'R8'],
+        yellow: ['G13-N13', 'E12-G12', 'N12-P12', 'D11-E11', 'P11-Q11', 'D10', 'Q10', 'D9', 'Q9', 'D8', 'Q8'],
+        green: ['H12-M12', 'F11-G11', 'N11-O11', 'E10-F10', 'O10-P10', 'E9', 'P9', 'E8', 'P8'],
+        blue: ['H11-M11', 'G10-H10', 'M10-N10', 'F9', 'O9', 'F8', 'O8', 'E7', 'P7'],
+        purple: ['I10-L10', 'G9', 'N9', 'G8', 'N8', 'F7', 'O7'],
+        grey: ['C7-D7', 'Q7-R7', 'A6-F6', 'O6-T6', 'A5-F5', 'O5-T5', 'B4-E4', 'P4-S4']
+      }
+    },
+    icecream: {
+      title: 'IJsje Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        black: ['K20'],
+        red: ['J19-K19', 'I18-L18', 'I17', 'L17'],
+        pink: ['J17-K17', 'H16-M16', 'G15-N15', 'G14-N14', 'F13-O13'],
+        yellow: ['F12-O12', 'F11-O11', 'G10-N10'],
+        brown: ['G9-N9', 'G8', 'J8', 'N8', 'H7-J7', 'L7-M7', 'H6', 'M6', 'I5-L5', 'I4', 'L4', 'J3-K3', 'J2-K2'],
+        orange: ['H8-I8', 'K8-M8', 'K7', 'I6-L6', 'J4-K4']
       }
     }
   };
