@@ -1,0 +1,6 @@
+# Lokaal Windows-printscript
+print-brother.ps1
+
+# Besturingssysteem
+.DS_Store
+Thumbs.db

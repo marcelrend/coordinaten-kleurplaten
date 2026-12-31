@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coördinaten Kleurplaten Maken</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --panel: #ffffff;
+    --border: #d8dee6;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --success: #059669;
+    --danger: #dc2626;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* ===== Top Header (hidden on print) ===== */
+  .topbar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .brand span {
+    font-size: 12px;
+    color: var(--muted);
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  button, select, input[type="text"] {
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  .btn:hover { background: #f9fafb; border-color: #9ca3af; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn.success:hover { background: #047857; }
+  .btn.danger { color: var(--danger); }
+  .btn.active { background: #dbeafe; border-color: var(--accent); color: #1e40af; }
+  .btn.sm { padding: 5px 9px; font-size: 12px; }
+
+  /* ===== Main Workspace ===== */
+  .layout {
+    max-width: 1440px;
+    margin: 18px auto;
+    padding: 0 18px 32px;
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 1020px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .field {
+    margin-bottom: 10px;
+  }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #374151;
+  }
+  .field input[type="text"],
+  .field textarea,
+  .field select {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .field textarea { resize: vertical; min-height: 52px; }
+
+  .row-inline {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* Palette */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .swatch-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 2px solid transparent;
+    border-radius: 7px;
+    background: #f9fafb;
+    cursor: pointer;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .swatch-btn:hover { background: #f3f4f6; }
+  .swatch-btn.selected {
+    border-color: var(--accent);
+    background: #eff6ff;
+  }
+  .swatch-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.22);
+    flex-shrink: 0;
+  }
+  .swatch-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .add-color-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .add-color-row input[type="color"] {
+    width: 34px;
+    height: 32px;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 6px 0 0;
+    line-height: 1.4;
+  }
+
+  /* ===== Worksheet Stage ===== */
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 794px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+  }
+
+  .segmented {
+    display: inline-flex;
+    background: #eef2f6;
+    padding: 3px;
+    border-radius: 8px;
+    gap: 3px;
+  }
+  .segmented button {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: #4b5563;
+  }
+  .segmented button.active {
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  /* ===== Printable A4 Sheet ===== */
+  .sheet {
+    width: 794px; /* ~A4 at 96dpi */
+    min-height: 1050px;
+    background: #ffffff;
+    border: 1px solid #cfd6df;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    padding: 34px 44px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #111;
+  }
+
+  .sheet-title {
+    font-family: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .sheet-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #4b5563;
+    margin: -4px 0 10px;
+  }
+
+  .sheet-instructions {
+    width: 100%;
+    font-size: 13.5px;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    text-align: left;
+  }
+
+  /* Coordinates Table */
+  .coord-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    font-size: 11.5px;
+    line-height: 1.42;
+  }
+
+  .coord-table td {
+    border: 1.2px solid #222;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+
+  .coord-table td.color-col {
+    width: 118px;
+    font-weight: 700;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .table-swatch {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    border: 1px solid #222;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+
+  .sheet.bw-friendly .table-swatch {
+    display: none;
+  }
+
+  .coord-list {
+    word-spacing: 1px;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  /* Pixel Grid */
+  .grid-container {
+    margin-top: auto;
+    margin-bottom: auto;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .coord-grid {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-top: 1.25px solid #222;
+    border-left: 1.25px solid #222;
+    user-select: none;
+    -webkit-user-select: none;
+    table-layout: fixed;
+  }
+
+  .coord-grid td {
+    border-right: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+    position: relative;
+  }
+
+  .coord-grid td.axis-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #111;
+    background: transparent;
+    cursor: default;
+  }
+
+  .coord-grid td.cell {
+    cursor: crosshair;
+    background: transparent;
+    transition: outline 0.05s;
+  }
+
+  .coord-grid td.cell:hover {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+    z-index: 2;
+  }
+
+  .sheet.mode-blank .coord-grid td.cell {
+    background: transparent !important;
+  }
+
+  .sheet-footer {
+    margin-top: 14px;
+    font-size: 11px;
+    color: #555;
+    text-align: center;
+  }
+
+  /* ===== Print Styles (Brother A4 / Letter friendly) ===== */
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  @media print {
+    body {
+      background: #fff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .topbar, .sidebar, .mode-bar, .no-print {
+      display: none !important;
+    }
+    .layout {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: none !important;
+    }
+    .stage-wrap {
+      display: block !important;
+      margin: 0 !important;
+    }
+    .sheet {
+      width: 100% !important;
+      min-height: auto !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 4mm 4mm 2mm !important;
+      margin: 0 auto !important;
+      page-break-inside: avoid;
+    }
+    .coord-grid td.cell:hover {
+      outline: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="brand">
+    <h1>Coördinaten Kleurplaten</h1>
+    <span>Kleurpuzzels voor kinderen</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" id="btnUndo" title="Ongedaan maken (Ctrl+Z)">↶ Ongedaan maken</button>
+    <button class="btn" id="btnClear">Raster wissen</button>
+    <button class="btn" id="btnExportJson">Opslaan (JSON)</button>
+    <button class="btn" id="btnImportJson">Laden (JSON)</button>
+    <input type="file" id="fileJsonInput" accept=".json" style="display:none">
+    <button class="btn primary" id="btnPrintPuzzle">🖨 Puzzel afdrukken (leeg)</button>
+    <button class="btn success" id="btnPrintKey">🖨 Antwoordblad afdrukken</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar no-print">
+    <!-- Voorbeelden -->
+    <div class="card">
+      <h2>Kant-en-klare voorbeelden</h2>
+      <div class="preset-grid">
+        <button class="btn" data-preset="chick">🐣 Paaskuiken</button>
+        <button class="btn" data-preset="butterfly">🦋 Vlinder</button>
+        <button class="btn" data-preset="heart">❤️ Hartje</button>
+        <button class="btn" data-preset="rocket">🚀 Raket</button>
+      </div>
+      <p class="hint">Klik op een voorbeeld om te laden, of teken zelf je eigen plaatje direct op het raster!</p>
+    </div>
+
+    <!-- Tekengereedschap -->
+    <div class="card">
+      <h2>Kleurenpalet</h2>
+      <div class="row-inline" style="margin-bottom: 10px;">
+        <button class="btn sm active" id="toolPaint">✏️ Tekenen</button>
+        <button class="btn sm" id="toolErase">🧽 Gum</button>
+        <button class="btn sm" id="toolMirror" title="Horizontaal spiegelen over het midden">🪞 Spiegelen: UIT</button>
+      </div>
+      <div class="palette" id="paletteList"></div>
+      <div class="add-color-row">
+        <input type="color" id="newColorHex" value="#16a34a" title="Kies kleur">
+        <input type="text" id="newColorName" placeholder="Naam van kleur (bijv. Turquoise)">
+        <button class="btn sm" id="btnAddColor">Toevoegen</button>
+      </div>
+      <p class="hint">Tip: Klik en sleep met links om te kleuren. Klik met rechts om een vakje te gummen.</p>
+    </div>
+
+    <!-- Werkblad-instellingen -->
+    <div class="card">
+      <h2>Werkblad-instellingen</h2>
+      <div class="field">
+        <label for="inputTitle">Titel</label>
+        <input type="text" id="inputTitle" value="Paaskuiken Coördinaten">
+      </div>
+      <div class="field">
+        <label for="inputInstructions">Instructies</label>
+        <textarea id="inputInstructions">Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.</textarea>
+      </div>
+      <div class="field">
+        <label for="selectSize">Rastergrootte</label>
+        <select id="selectSize">
+          <option value="10">10 × 10 (A–J, 1–10) — Makkelijker / jongere kinderen</option>
+          <option value="15">15 × 15 (A–O, 1–15) — Gemiddeld</option>
+          <option value="20" selected>20 × 20 (A–T, 1–20) — Klassiek</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="selectOrder">Volgorde van coördinaten</label>
+        <select id="selectOrder">
+          <option value="top-down" selected>Rij voor rij (van boven naar beneden)</option>
+          <option value="alpha">Alfabetisch per kolom (A1, A2, ...)</option>
+          <option value="shuffled">Door elkaar (extra uitdaging!)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="chkShowSwatches" checked>
+          Kleurvakjes tonen in tabel (vink uit voor zwart-wit printen)
+        </label>
+      </div>
+    </div>
+
+    <!-- Afbeelding omzetten -->
+    <div class="card">
+      <h2>Afbeelding omzetten naar raster</h2>
+      <input type="file" id="fileImgInput" accept="image/*" style="width:100%;font-size:12px;">
+      <p class="hint">Upload een simpel plaatje of icoon om het automatisch om te zetten naar blokjes, en werk het daarna zelf bij.</p>
+    </div>
+  </aside>
+
+  <section class="stage-wrap">
+    <div class="mode-bar no-print">
+      <div class="segmented" role="tablist">
+        <button id="modeAnswer" class="active">🎨 Bewerken &amp; kleurvoorbeeld</button>
+        <button id="modeBlank">📄 Werkblad voor je kind (leeg raster)</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);" id="statsText">0 gekleurde vakjes</div>
+    </div>
+
+    <div class="sheet mode-answer" id="worksheet">
+      <h2 class="sheet-title" id="sheetTitle">Paaskuiken Coördinaten</h2>
+      <div class="sheet-badge" id="sheetBadge" style="display:none;">Antwoordblad</div>
+      <p class="sheet-instructions" id="sheetInstructions">
+        Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.
+      </p>
+
+      <table class="coord-table" id="coordTable">
+        <tbody id="coordTableBody"></tbody>
+      </table>
+
+      <div class="grid-container">
+        <table class="coord-grid" id="coordGrid"></table>
+      </div>
+
+      <div class="sheet-footer" id="sheetFooter"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const DEFAULT_PALETTE = [
+    { id: 'black',      name: 'Zwart',      hex: '#111111' },
+    { id: 'orange',     name: 'Oranje',     hex: '#f59e0b' },
+    { id: 'yellow',     name: 'Geel',       hex: '#fff200' },
+    { id: 'purple',     name: 'Paars',      hex: '#8b5cf6' },
+    { id: 'pink',       name: 'Roze',       hex: '#f472b6' },
+    { id: 'blue',       name: 'Blauw',      hex: '#38bdf8' },
+    { id: 'red',        name: 'Rood',       hex: '#ef4444' },
+    { id: 'green',      name: 'Groen',      hex: '#22c55e' },
+    { id: 'brown',      name: 'Bruin',      hex: '#92400e' },
+    { id: 'grey',       name: 'Grijs',      hex: '#9ca3af' },
+  ];
+
+  // Coordinate helpers: col 0 -> 'A', row 1..size (bottom to top)
+  const colLetter = (c) => String.fromCharCode(65 + c);
+  const parseCoord = (ref) => {
+    const m = /^([A-Z])(\d+)$/.exec(ref.trim().toUpperCase());
+    if (!m) return null;
+    return { col: m[1].charCodeAt(0) - 65, row: parseInt(m[2], 10) };
+  };
+
+  function expandRanges(specs) {
+    // specs: array of "I17" or "G16-M16" (horizontal range on same row)
+    const out = [];
+    for (const s of specs) {
+      if (s.includes('-')) {
+        const [a, b] = s.split('-');
+        const pa = parseCoord(a), pb = parseCoord(b);
+        if (pa && pb && pa.row === pb.row) {
+          for (let c = pa.col; c <= pb.col; c++) out.push(colLetter(c) + pa.row);
+        }
+      } else {
+        out.push(s);
+      }
+    }
+    return out;
+  }
+
+  function makeGridFromCoords(size, colorMap) {
+    const grid = {};
+    for (const [colorId, specs] of Object.entries(colorMap)) {
+      for (const ref of expandRanges(specs)) {
+        grid[ref] = colorId;
+      }
+    }
+    return grid;
+  }
+
+  // ===== Presets =====
+  const PRESETS = {
+    chick: {
+      title: 'Paaskuiken Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        black: ['I17', 'K17'],
+        orange: ['I15-K15', 'J14', 'I2', 'K2', 'H1-L1'],
+        yellow: [
+          'I19-K19',
+          'H18-L18',
+          'G17', 'H17', 'J17', 'L17', 'M17',
+          'G16-M16',
+          'G15', 'H15', 'L15', 'M15',
+          'H14', 'I14', 'K14', 'L14',
+          'I13-K13',
+          'H12-L12',
+          'G11-M11',
+          'F10-N10',
+          'F9-N9',
+          'E8-O8',
+          'D7-P7',
+          'C6-Q6',
+          'B5-E5', 'G5-M5', 'O5-R5',
+          'C4-D4', 'G4-M4', 'P4-Q4',
+          'H3-L3'
+        ]
+      }
+    },
+
+    butterfly: {
+      title: 'Vlinder Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        black: [
+          // Antennae tips & stems
+          'G19', 'N19',
+          'H18', 'M18',
+          'I17', 'L17',
+          // Head & segmented body (centered on J-K)
+          'J16', 'K16',
+          'J15', 'K15',
+          'J14', 'K14',
+          'J13', 'K13',
+          'J12', 'K12',
+          'J11', 'K11',
+          'J10', 'K10',
+          'J9', 'K9',
+          'J8', 'K8',
+          'J7', 'K7',
+          'J6', 'K6',
+          'J5', 'K5',
+          'J4', 'K4'
+        ],
+        purple: [
+          // Upper wings outer border
+          'C17-F17', 'O17-R17',
+          'B16-C16', 'F16-G16', 'N16-O16', 'R16-S16',
+          'A15-B15', 'G15-H15', 'M15-N15', 'S15-T15',
+          'A14', 'H14-I14', 'L14-M14', 'T14',
+          'A13', 'I13', 'L13', 'T13',
+          'A12', 'I12', 'L12', 'T12',
+          'B11', 'H11-I11', 'L11-M11', 'S11',
+          'C10-I10', 'L10-R10',
+          // Lower wings outer border
+          'D9-I9', 'L9-Q9',
+          'C8-D8', 'I8', 'L8', 'Q8-R8',
+          'C7', 'I7', 'L7', 'R7',
+          'C6', 'I6', 'L6', 'R6',
+          'C5', 'H5-I5', 'L5-M5', 'R5',
+          'D4', 'H4', 'M4', 'Q4',
+          'E3-G3', 'N3-P3'
+        ],
+        pink: [
+          // Upper wings inner fill
+          'D16-E16', 'P16-Q16',
+          'C15', 'F15', 'O15', 'R15',
+          'B14-C14', 'F14-G14', 'N14-O14', 'R14-S14',
+          'B13-C13', 'F13-H13', 'M13-O13', 'R13-S13',
+          'B12-H12', 'M12-S12',
+          'C11-G11', 'N11-R11',
+          // Lower wings inner fill
+          'E8-H8', 'M8-P8',
+          'D7-E7', 'H7', 'M7', 'P7-Q7',
+          'D6-E6', 'H6', 'M6', 'P6-Q6',
+          'D5-G5', 'N5-Q5',
+          'E4-G4', 'N4-P4'
+        ],
+        yellow: [
+          // Bright upper wing spots
+          'D15-E15', 'P15-Q15',
+          'D14-E14', 'P14-Q14',
+          'D13-E13', 'P13-Q13',
+          // Lower wing spots
+          'F7-G7', 'N7-O7',
+          'F6-G6', 'N6-O6'
+        ]
+      }
+    },
+
+    heart: {
+      title: 'Hartje Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        red: [
+          'E17-H17', 'M17-P17',
+          'D16-I16', 'L16-Q16',
+          'C15-J15', 'K15-R15',
+          'C14-R14',
+          'C13-R13',
+          'C12-R12',
+          'D11-Q11',
+          'E10-P10',
+          'F9-O9',
+          'G8-N8',
+          'H7-M7',
+          'I6-L6',
+          'J5-K5'
+        ],
+        pink: [
+          'E15-F15',
+          'E14'
+        ]
+      }
+    },
+
+    rocket: {
+      title: 'Raket Coördinaten',
+      instructions: 'Vul het raster in door bij elk vakje de juiste coördinaat in de tabel op te zoeken en het vakje in de aangegeven kleur te kleuren.',
+      size: 20,
+      colors: {
+        red: [
+          'J19-K19',
+          'I18-L18',
+          'H17-M17',
+          'E9-G9', 'N9-P9',
+          'E8-G8', 'N8-P8',
+          'E7-F7', 'O7-P7',
+          'E6-F6', 'O6-P6',
+          'H6-M6'
+        ],
+        grey: [
+          'H16-M16',
+          'H15-M15',
+          'H14', 'M14',
+          'H13', 'M13',
+          'H12-M12',
+          'H11-M11',
+          'H10-M10',
+          'H9-M9',
+          'H8-M8',
+          'H7-M7'
+        ],
+        blue: [
+          'I14-L14',
+          'I13-L13'
+        ],
+        orange: [
+          'I5-L5',
+          'I4', 'L4',
+          'J3-K3'
+        ],
+        yellow: [
+          'J4-K4',
+          'J2-K2'
+        ]
+      }
+    }
+  };
+
+  // ===== State =====
+  const state = {
+    size: 20,
+    title: '',
+    instructions: '',
+    palette: JSON.parse(JSON.stringify(DEFAULT_PALETTE)),
+    grid: {}, // { "I17": "black" }
+    selectedColor: 'yellow',
+    tool: 'paint', // 'paint' | 'erase'
+    mirror: false,
+    viewMode: 'answer', // 'answer' | 'blank'
+    order: 'top-down',
+    showSwatches: true,
+    history: [],
+    isDrawing: false,
+    drawAction: null, // 'paint' | 'erase'
+  };
+
+  // DOM refs
+  const elPalette = document.getElementById('paletteList');
+  const elTitle = document.getElementById('inputTitle');
+  const elInstructions = document.getElementById('inputInstructions');
+  const elSize = document.getElementById('selectSize');
+  const elOrder = document.getElementById('selectOrder');
+  const elSwatches = document.getElementById('chkShowSwatches');
+  const elSheet = document.getElementById('worksheet');
+  const elSheetTitle = document.getElementById('sheetTitle');
+  const elSheetBadge = document.getElementById('sheetBadge');
+  const elSheetInstructions = document.getElementById('sheetInstructions');
+  const elCoordTableBody = document.getElementById('coordTableBody');
+  const elCoordGrid = document.getElementById('coordGrid');
+  const elStats = document.getElementById('statsText');
+  const elFooter = document.getElementById('sheetFooter');
+
+  function getColorObj(id) {
+    return state.palette.find(c => c.id === id);
+  }
+
+  function pushHistory() {
+    state.history.push(JSON.stringify(state.grid));
+    if (state.history.length > 40) state.history.shift();
+  }
+
+  function loadPreset(key) {
+    const p = PRESETS[key];
+    if (!p) return;
+    pushHistory();
+    state.size = p.size;
+    state.title = p.title;
+    state.instructions = p.instructions;
+    state.grid = makeGridFromCoords(p.size, p.colors);
+
+    elTitle.value = state.title;
+    elInstructions.value = state.instructions;
+    elSize.value = String(state.size);
+
+    // Select first color in preset
+    const firstColor = Object.keys(p.colors)[0];
+    if (firstColor) state.selectedColor = firstColor;
+
+    renderAll();
+  }
+
+  function renderPalette() {
+    const counts = {};
+    for (const colorId of Object.values(state.grid)) {
+      counts[colorId] = (counts[colorId] || 0) + 1;
+    }
+
+    elPalette.innerHTML = '';
+    for (const c of state.palette) {
+      const btn = document.createElement('button');
+      btn.className = 'swatch-btn' + (state.selectedColor === c.id && state.tool === 'paint' ? ' selected' : '');
+      btn.innerHTML = `
+        <span class="swatch-dot" style="background:${c.hex}"></span>
+        <span>${c.name}</span>
+        <span class="swatch-count">${counts[c.id] || 0}</span>
+      `;
+      btn.addEventListener('click', () => {
+        state.selectedColor = c.id;
+        state.tool = 'paint';
+        updateToolButtons();
+        renderPalette();
+      });
+      elPalette.appendChild(btn);
+    }
+  }
+
+  function updateToolButtons() {
+    document.getElementById('toolPaint').classList.toggle('active', state.tool === 'paint');
+    document.getElementById('toolErase').classList.toggle('active', state.tool === 'erase');
+    const mirrorBtn = document.getElementById('toolMirror');
+    mirrorBtn.classList.toggle('active', state.mirror);
+    mirrorBtn.textContent = `🪞 Spiegelen: ${state.mirror ? 'AAN' : 'UIT'}`;
+  }
+
+  function getSortedCoords(refs) {
+    const arr = [...refs];
+    if (state.order === 'top-down') {
+      arr.sort((a, b) => {
+        const pa = parseCoord(a), pb = parseCoord(b);
+        if (pb.row !== pa.row) return pb.row - pa.row; // top (20) to bottom (1)
+        return pa.col - pb.col; // left (A) to right (T)
+      });
+    } else if (state.order === 'alpha') {
+      arr.sort((a, b) => {
+        const pa = parseCoord(a), pb = parseCoord(b);
+        if (pa.col !== pb.col) return pa.col - pb.col;
+        return pa.row - pb.row;
+      });
+    } else if (state.order === 'shuffled') {
+      // deterministic-ish shuffle based on ref hash so painting doesn't jitter wildly
+      arr.sort((a, b) => {
+        const ha = hashStr(a + state.title);
+        const hb = hashStr(b + state.title);
+        return ha - hb;
+      });
+    }
+    return arr;
+  }
+
+  function hashStr(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function renderTable() {
+    const grouped = {};
+    for (const [ref, colorId] of Object.entries(state.grid)) {
+      const p = parseCoord(ref);
+      if (!p || p.col >= state.size || p.row < 1 || p.row > state.size) continue;
+      if (!grouped[colorId]) grouped[colorId] = [];
+      grouped[colorId].push(ref);
+    }
+
+    elCoordTableBody.innerHTML = '';
+    let total = 0;
+    let shownRows = 0;
+
+    for (const c of state.palette) {
+      const refs = grouped[c.id];
+      if (!refs || refs.length === 0) continue;
+      const sorted = getSortedCoords(refs);
+      total += sorted.length;
+      shownRows++;
+
+      const tr = document.createElement('tr');
+      const tdColor = document.createElement('td');
+      tdColor.className = 'color-col';
+      tdColor.innerHTML = `<span class="table-swatch" style="background:${c.hex}"></span>${c.name}`;
+
+      const tdCoords = document.createElement('td');
+      tdCoords.className = 'coord-list';
+      tdCoords.textContent = sorted.join(', ');
+
+      tr.appendChild(tdColor);
+      tr.appendChild(tdCoords);
+      elCoordTableBody.appendChild(tr);
+    }
+
+    if (shownRows === 0) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="color-col">Nog geen kleuren</td><td class="coord-list" style="color:#666">Klik op vakjes in het raster hieronder om je eigen coördinatenplaatje te maken.</td>`;
+      elCoordTableBody.appendChild(tr);
+    }
+
+    elStats.textContent = `${total} gekleurd${total === 1 ? ' vakje' : 'e vakjes'} in ${shownRows} kleur${shownRows === 1 ? '' : 'en'}`;
+  }
+
+  function renderGrid() {
+    const n = state.size;
+    // Choose cell size so the grid fits nicely on one A4 page alongside the coordinate table
+    const maxGridPx = n === 20 ? 546 : (n === 15 ? 520 : 480);
+    const cellPx = Math.floor(maxGridPx / (n + 1));
+
+    elCoordGrid.innerHTML = '';
+
+    for (let r = n; r >= 1; r--) {
+      const tr = document.createElement('tr');
+
+      // Y-axis number cell on the left
+      const yCell = document.createElement('td');
+      yCell.className = 'axis-label';
+      yCell.style.width = cellPx + 'px';
+      yCell.style.height = cellPx + 'px';
+      yCell.textContent = String(r);
+      tr.appendChild(yCell);
+
+      for (let c = 0; c < n; c++) {
+        const ref = colLetter(c) + r;
+        const td = document.createElement('td');
+        td.className = 'cell';
+        td.dataset.ref = ref;
+        td.dataset.col = String(c);
+        td.dataset.row = String(r);
+        td.style.width = cellPx + 'px';
+        td.style.height = cellPx + 'px';
+        td.title = ref;
+
+        const colorId = state.grid[ref];
+        if (colorId) {
+          const co = getColorObj(colorId);
+          if (co) td.style.backgroundColor = co.hex;
+        }
+        tr.appendChild(td);
+      }
+      elCoordGrid.appendChild(tr);
+    }
+
+    // Bottom X-axis letters row
+    const bottomTr = document.createElement('tr');
+    const corner = document.createElement('td');
+    corner.className = 'axis-label';
+    corner.style.width = cellPx + 'px';
+    corner.style.height = cellPx + 'px';
+    bottomTr.appendChild(corner);
+
+    for (let c = 0; c < n; c++) {
+      const xCell = document.createElement('td');
+      xCell.className = 'axis-label';
+      xCell.style.width = cellPx + 'px';
+      xCell.style.height = cellPx + 'px';
+      xCell.textContent = colLetter(c);
+      bottomTr.appendChild(xCell);
+    }
+    elCoordGrid.appendChild(bottomTr);
+  }
+
+  function paintCell(td, action) {
+    if (!td || !td.dataset.ref) return;
+    const col = parseInt(td.dataset.col, 10);
+    const row = parseInt(td.dataset.row, 10);
+    const targets = [{ col, row }];
+    if (state.mirror) {
+      const mCol = state.size - 1 - col;
+      if (mCol !== col) targets.push({ col: mCol, row });
+    }
+
+    let changed = false;
+    for (const t of targets) {
+      const ref = colLetter(t.col) + t.row;
+      if (action === 'erase') {
+        if (state.grid[ref]) {
+          delete state.grid[ref];
+          changed = true;
+        }
+      } else {
+        if (state.grid[ref] !== state.selectedColor) {
+          state.grid[ref] = state.selectedColor;
+          changed = true;
+        }
+      }
+    }
+
+    if (changed) {
+      // Update cell backgrounds immediately
+      for (const t of targets) {
+        const ref = colLetter(t.col) + t.row;
+        const cellEl = elCoordGrid.querySelector(`td.cell[data-ref="${ref}"]`);
+        if (cellEl) {
+          const cid = state.grid[ref];
+          const co = cid ? getColorObj(cid) : null;
+          cellEl.style.backgroundColor = co ? co.hex : 'transparent';
+        }
+      }
+      renderTable();
+      renderPalette();
+    }
+  }
+
+  function renderMeta() {
+    elSheetTitle.textContent = state.title || 'Coördinaten Kleurplaat';
+    elSheetInstructions.textContent = state.instructions || '';
+    elSheet.classList.toggle('mode-blank', state.viewMode === 'blank');
+    elSheet.classList.toggle('mode-answer', state.viewMode === 'answer');
+    elSheet.classList.toggle('bw-friendly', !state.showSwatches);
+
+    elSheetBadge.style.display = state.viewMode === 'answer' ? 'block' : 'none';
+    elFooter.textContent = state.viewMode === 'blank'
+      ? 'Naam: ___________________________     Datum: _______________'
+      : 'Voorbeeld antwoordblad';
+
+    document.getElementById('modeAnswer').classList.toggle('active', state.viewMode === 'answer');
+    document.getElementById('modeBlank').classList.toggle('active', state.viewMode === 'blank');
+  }
+
+  function renderAll() {
+    renderMeta();
+    renderPalette();
+    renderTable();
+    renderGrid();
+    updateToolButtons();
+  }
+
+  // ===== Event Listeners =====
+  elCoordGrid.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  elCoordGrid.addEventListener('mousedown', (e) => {
+    const td = e.target.closest('td.cell');
+    if (!td) return;
+    e.preventDefault();
+    if (state.viewMode === 'blank') {
+      // Switch to edit mode automatically if user starts painting
+      state.viewMode = 'answer';
+      renderMeta();
+    }
+    pushHistory();
+    state.isDrawing = true;
+    state.drawAction = (e.button === 2 || state.tool === 'erase') ? 'erase' : 'paint';
+    paintCell(td, state.drawAction);
+  });
+
+  elCoordGrid.addEventListener('mouseover', (e) => {
+    if (!state.isDrawing) return;
+    const td = e.target.closest('td.cell');
+    if (td) paintCell(td, state.drawAction);
+  });
+
+  window.addEventListener('mouseup', () => {
+    state.isDrawing = false;
+    state.drawAction = null;
+  });
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => loadPreset(btn.dataset.preset));
+  });
+
+  document.getElementById('toolPaint').addEventListener('click', () => {
+    state.tool = 'paint';
+    updateToolButtons();
+    renderPalette();
+  });
+
+  document.getElementById('toolErase').addEventListener('click', () => {
+    state.tool = 'erase';
+    updateToolButtons();
+    renderPalette();
+  });
+
+  document.getElementById('toolMirror').addEventListener('click', () => {
+    state.mirror = !state.mirror;
+    updateToolButtons();
+  });
+
+  document.getElementById('btnAddColor').addEventListener('click', () => {
+    const nameInput = document.getElementById('newColorName');
+    const hexInput = document.getElementById('newColorHex');
+    const name = nameInput.value.trim();
+    if (!name) return nameInput.focus();
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + Date.now().toString(36).slice(-3);
+    state.palette.push({ id, name, hex: hexInput.value });
+    state.selectedColor = id;
+    state.tool = 'paint';
+    nameInput.value = '';
+    renderPalette();
+    updateToolButtons();
+  });
+
+  document.getElementById('btnUndo').addEventListener('click', () => {
+    if (state.history.length === 0) return;
+    state.grid = JSON.parse(state.history.pop());
+    renderAll();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+      e.preventDefault();
+      document.getElementById('btnUndo').click();
+    }
+  });
+
+  document.getElementById('btnClear').addEventListener('click', () => {
+    pushHistory();
+    state.grid = {};
+    renderAll();
+  });
+
+  elTitle.addEventListener('input', () => { state.title = elTitle.value; renderMeta(); });
+  elInstructions.addEventListener('input', () => { state.instructions = elInstructions.value; renderMeta(); });
+  elSize.addEventListener('change', () => {
+    state.size = parseInt(elSize.value, 10);
+    renderAll();
+  });
+  elOrder.addEventListener('change', () => { state.order = elOrder.value; renderTable(); });
+  elSwatches.addEventListener('change', () => { state.showSwatches = elSwatches.checked; renderMeta(); });
+
+  document.getElementById('modeAnswer').addEventListener('click', () => { state.viewMode = 'answer'; renderMeta(); });
+  document.getElementById('modeBlank').addEventListener('click', () => { state.viewMode = 'blank'; renderMeta(); });
+
+  // Print buttons: automatically switch to Blank or Answer Key for Brother printer, then restore view!
+  function printWithMode(targetMode) {
+    const prevMode = state.viewMode;
+    state.viewMode = targetMode;
+    renderMeta();
+    setTimeout(() => {
+      window.print();
+      state.viewMode = prevMode;
+      renderMeta();
+    }, 60);
+  }
+
+  document.getElementById('btnPrintPuzzle').addEventListener('click', () => printWithMode('blank'));
+  document.getElementById('btnPrintKey').addEventListener('click', () => printWithMode('answer'));
+
+  // Save / Load JSON
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const data = {
+      title: state.title,
+      instructions: state.instructions,
+      size: state.size,
+      palette: state.palette,
+      grid: state.grid,
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (state.title || 'coordinaten-kleurplaat').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('btnImportJson').addEventListener('click', () => {
+    document.getElementById('fileJsonInput').click();
+  });
+
+  document.getElementById('fileJsonInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        pushHistory();
+        state.title = data.title || 'Coördinaten Kleurplaat';
+        state.instructions = data.instructions || state.instructions;
+        state.size = data.size || 20;
+        if (Array.isArray(data.palette) && data.palette.length) state.palette = data.palette;
+        state.grid = data.grid || {};
+        elTitle.value = state.title;
+        elInstructions.value = state.instructions;
+        elSize.value = String(state.size);
+        renderAll();
+      } catch (err) {
+        alert('Kan JSON-bestand niet lezen: ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  // Image to Grid converter
+  function hexToRgb(hex) {
+    const n = parseInt(hex.replace('#', ''), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  document.getElementById('fileImgInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const n = state.size;
+      const canvas = document.createElement('canvas');
+      canvas.width = n;
+      canvas.height = n;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, n, n);
+      // Fit image centered preserving aspect ratio
+      const scale = Math.min(n / img.width, n / img.height);
+      const w = img.width * scale;
+      const h = img.height * scale;
+      ctx.drawImage(img, (n - w) / 2, (n - h) / 2, w, h);
+
+      const pixels = ctx.getImageData(0, 0, n, n).data;
+      const palRgb = state.palette.map(c => ({ id: c.id, rgb: hexToRgb(c.hex) }));
+
+      pushHistory();
+      const newGrid = {};
+      for (let y = 0; y < n; y++) {
+        const rowNum = n - y;
+        for (let x = 0; x < n; x++) {
+          const i = (y * n + x) * 4;
+          const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2], a = pixels[i + 3];
+          // Treat near-white or transparent as empty
+          if (a < 80 || (r > 235 && g > 235 && b > 235)) continue;
+          let bestId = palRgb[0].id;
+          let bestDist = Infinity;
+          for (const p of palRgb) {
+            const dr = r - p.rgb[0], dg = g - p.rgb[1], db = b - p.rgb[2];
+            const d = dr * dr + dg * dg + db * db;
+            if (d < bestDist) { bestDist = d; bestId = p.id; }
+          }
+          newGrid[colLetter(x) + rowNum] = bestId;
+        }
+      }
+      state.grid = newGrid;
+      state.title = file.name.replace(/\.[^.]+$/, '') + ' Coördinaten';
+      elTitle.value = state.title;
+      renderAll();
+    };
+    img.src = URL.createObjectURL(file);
+    e.target.value = '';
+  });
+
+  // URL query parameter support for automated PDF/PNG export & bookmarking:
+  // ?preset=chick&mode=blank&sheetOnly=1
+  const params = new URLSearchParams(window.location.search);
+  const initPreset = params.get('preset') || 'chick';
+  loadPreset(PRESETS[initPreset] ? initPreset : 'chick');
+
+  if (params.get('mode') === 'blank') {
+    state.viewMode = 'blank';
+  } else if (params.get('mode') === 'answer') {
+    state.viewMode = 'answer';
+  }
+
+  if (params.get('bw') === '1') {
+    state.showSwatches = false;
+    elSwatches.checked = false;
+  }
+
+  if (params.get('sheetOnly') === '1') {
+    document.querySelectorAll('.no-print').forEach(el => el.style.display = 'none');
+    document.querySelector('.layout').style.display = 'block';
+    document.querySelector('.layout').style.margin = '0';
+    document.querySelector('.layout').style.padding = '0';
+    elSheet.style.border = 'none';
+    elSheet.style.boxShadow = 'none';
+    elSheet.style.margin = '0 auto';
+    document.body.style.background = '#fff';
+  }
+
+  renderMeta();
+})();
+</script>
+</body>
+</html>
