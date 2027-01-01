@@ -6,10 +6,14 @@ Alles zit in één los HTML-bestand (`index.html`) — geen installatie, server 
 
 ## Mogelijkheden
 
-- **Kant-en-klare voorbeelden (20):** Paaskuiken, Vlinder, Hartje, Raket, Poes, Hond, Vis, Schildpad, Lieveheersbeestje, Bij, Kikker, Pinguïn, Dinosaurus, Bloem, Kerstboom, Huisje, Auto, Zeilboot, Regenboog en IJsje
-- **Zelf tekenen op het raster:** klik en sleep om vakjes te kleuren, rechtermuisknop om te gummen, inclusief **Spiegelen**, **Ongedaan maken** en eigen kleurnamen
+- **Kant-en-klare voorbeelden (40) met live miniatuurvoorbeeld:**
+  - **8×8 (10, extra makkelijk voor jongere kinderen):** Hartje, Smiley, Huisje, Appel, Paddenstoel, Kroon, Tulp, Kerstboom, Spookje en Bootje
+  - **10×10 (10, makkelijk):** Zonnetje, Kuiken, Vlinder, Visje, Lieveheersbeestje, Bloem, Raket, Auto, IJsje en Poesje
+  - **20×20 (20, klassiek):** Paaskuiken, Vlinder, Hartje, Raket, Poes, Hond, Vis, Schildpad, Lieveheersbeestje, Bij, Kikker, Pinguïn, Dinosaurus, Bloem, Kerstboom, Huisje, Auto, Zeilboot, Regenboog en IJsje
+- **Zelf tekenen op het raster:** klik/tik en sleep met muis of vinger (touchscreen/mobiel) om vakjes te kleuren, rechtermuisknop om te gummen, inclusief **snelle kleurenbalk**, **Spiegelen**, **Ongedaan maken** en eigen kleurnamen
 - **Afbeelding omzetten:** upload een simpel plaatje of icoon om het automatisch naar een raster om te zetten
-- **Instelbaar werkblad:** kies rastergrootte (10×10, 15×15 of 20×20), volgorde van coördinaten, titel, instructies en zwart-witvriendelijke weergave (zonder kleurvakjes in de tabel)
+- **Instelbaar werkblad:** kies rastergrootte (6×6, 8×8, 10×10, 15×15 of 20×20), volgorde van coördinaten, titel, instructies en zwart-witvriendelijke weergave (zonder kleurvakjes in de tabel)
+- **Mobielvriendelijk:** schaalt netjes mee op telefoons en tablets zonder horizontaal scrollen
 - **Opslaan en laden:** exporteer en importeer je ontwerpen als JSON
 - **Direct printen op A4:** aparte knoppen voor het **lege werkblad** en het **antwoordblad**
 
